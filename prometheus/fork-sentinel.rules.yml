@@ -1,0 +1,27 @@
+groups:
+  - name: fork-sentinel
+    rules:
+      - alert: ConsensusClientDivergence
+        expr: sentinel_pair_disagreement == 1
+        for: 0s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Consensus clients disagree in pair {{ $labels.pair }}"
+          description: "Inspect the fork-sentinel incident timeline and captured evidence."
+
+      - alert: ForkSentinelClientUnavailable
+        expr: sentinel_client_up == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Execution client {{ $labels.client }} is unavailable"
+
+      - alert: ForkSentinelBeaconUnavailable
+        expr: sentinel_beacon_client_up == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Beacon API for {{ $labels.client }} is unavailable"

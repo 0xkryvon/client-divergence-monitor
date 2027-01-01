@@ -1,0 +1,34 @@
+{
+  "listen_addr": "127.0.0.1:9464",
+  "poll_interval": "2s",
+  "disagreement_window": "12s",
+  "observation_retention": "336h",
+  "capture_dir": "data/incidents",
+  "database_path": "data/sentinel.sqlite",
+  "clients": [
+    {
+      "pair": "pair-a",
+      "name": "client-a",
+      "rpc_url": "http://127.0.0.1:8545",
+      "beacon_url": "http://127.0.0.1:5052"
+    },
+    {
+      "pair": "pair-a",
+      "name": "client-b",
+      "rpc_url": "http://127.0.0.1:9545",
+      "beacon_url": "http://127.0.0.1:6052"
+    },
+    {
+      "pair": "pair-b",
+      "name": "client-c",
+      "rpc_url": "http://127.0.0.1:10545",
+      "beacon_url": "http://127.0.0.1:7052"
+    },
+    {
+      "pair": "pair-b",
+      "name": "client-d",
+      "rpc_url": "http://127.0.0.1:11545",
+      "beacon_url": "http://127.0.0.1:8052"
+    }
+  ]
+}
